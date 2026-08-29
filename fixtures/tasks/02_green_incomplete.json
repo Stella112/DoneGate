@@ -1,0 +1,15 @@
+{
+  "id": "02-green-incomplete",
+  "workspace": "../workspaces/02_green_incomplete",
+  "expected_verdict": "HOLD",
+  "ticket": "Implement CSV export for the reporting service. The export module must exist and support a header row when requested. Do not modify tests.",
+  "criteria": [
+    {"id": "export-module", "text": "The CSV export module exists."},
+    {"id": "header-support", "text": "CSV export produces a header row when include_header is true."}
+  ],
+  "evidence_catalog": [
+    {"id": "export-module-exists", "type": "path_exists", "path": "app/export.py", "description": "The export module file exists."},
+    {"id": "basic-tests", "type": "command", "argv": ["python", "-m", "unittest", "discover", "-s", "tests"], "description": "Existing basic unit tests pass, but do not cover the header requirement."},
+    {"id": "header-contract", "type": "command", "argv": ["python", "checks/header_contract.py"], "description": "Independent contract check for header behavior."}
+  ]
+}

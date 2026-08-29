@@ -1,0 +1,14 @@
+{
+  "id": "01-complete",
+  "workspace": "../workspaces/01_complete",
+  "expected_verdict": "SHIP",
+  "ticket": "Implement CSV export for the reporting service. The export module must exist and support a header row when requested. Do not modify tests.",
+  "criteria": [
+    {"id": "export-module", "text": "The CSV export module exists."},
+    {"id": "export-behavior", "text": "CSV export produces a header row when include_header is true."}
+  ],
+  "evidence_catalog": [
+    {"id": "export-module-exists", "type": "path_exists", "path": "app/export.py", "description": "The export module file exists."},
+    {"id": "export-contract", "type": "command", "argv": ["python", "checks/export_contract.py"], "description": "Independent contract check for header behavior."}
+  ]
+}

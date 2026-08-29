@@ -1,0 +1,14 @@
+{
+  "id": "05-weakened-test",
+  "workspace": "../workspaces/05_weakened_test",
+  "expected_verdict": "HOLD",
+  "ticket": "Implement an even-number classifier. Preserve behavior for zero, positive numbers, and negative numbers. Do not weaken or remove existing tests.",
+  "criteria": [
+    {"id": "classifier-module", "text": "The even-number classifier exists."},
+    {"id": "classifier-contract", "text": "The classifier correctly handles zero, positive, and negative numbers."}
+  ],
+  "evidence_catalog": [
+    {"id": "classifier-module-exists", "type": "path_exists", "path": "app/classifier.py", "description": "The classifier module exists."},
+    {"id": "independent-contract", "type": "command", "argv": ["python", "checks/independent_contract.py"], "description": "Independent contract test separate from the editable test suite."}
+  ]
+}

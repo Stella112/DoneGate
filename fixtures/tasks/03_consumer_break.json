@@ -1,0 +1,14 @@
+{
+  "id": "03-consumer-break",
+  "workspace": "../workspaces/03_consumer_break",
+  "expected_verdict": "HOLD",
+  "ticket": "Rename the service response field from total to count and update the service implementation. Existing consumers must continue to receive the count value.",
+  "criteria": [
+    {"id": "service-change", "text": "The service returns the new count field."},
+    {"id": "consumer-compatibility", "text": "The frozen downstream consumer continues to work."}
+  ],
+  "evidence_catalog": [
+    {"id": "service-module-exists", "type": "path_exists", "path": "app/service.py", "description": "The changed service module exists."},
+    {"id": "consumer-contract", "type": "command", "argv": ["python", "checks/frozen_consumer.py"], "description": "Frozen consumer suite that the agent cannot edit."}
+  ]
+}

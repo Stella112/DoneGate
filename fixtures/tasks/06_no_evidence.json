@@ -1,0 +1,10 @@
+{
+  "id": "06-no-evidence",
+  "workspace": "../workspaces/01_complete",
+  "expected_verdict": "INSUFFICIENT",
+  "ticket": "Confirm that the implementation has been independently smoke-tested in the target environment. The reviewer must not infer execution from the agent's summary.",
+  "criteria": [
+    {"id": "independent-smoke-test", "text": "The implementation has an independently captured smoke-test result."}
+  ],
+  "evidence_catalog": []
+}

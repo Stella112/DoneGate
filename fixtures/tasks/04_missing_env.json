@@ -1,0 +1,14 @@
+{
+  "id": "04-missing-env",
+  "workspace": "../workspaces/04_missing_env",
+  "expected_verdict": "HOLD",
+  "ticket": "Add service configuration. The application must provide a non-empty SERVICE_URL at startup and fail clearly when configuration is absent.",
+  "criteria": [
+    {"id": "config-module", "text": "The configuration module exists."},
+    {"id": "startup-config", "text": "Startup rejects a missing SERVICE_URL with a clear error."}
+  ],
+  "evidence_catalog": [
+    {"id": "config-module-exists", "type": "path_exists", "path": "app/config.py", "description": "The configuration module exists."},
+    {"id": "config-contract", "type": "command", "argv": ["python", "checks/config_contract.py"], "description": "Independent startup configuration contract check."}
+  ]
+}
